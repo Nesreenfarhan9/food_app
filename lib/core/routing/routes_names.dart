@@ -1,0 +1,8 @@
+class RoutesNames {
+  static String splash = "/splash_screen";
+  static String onboarding = "/onboarding_screen";
+  static String secondOnboarding = "/second_onboarding_screen";
+  static String login = "/login_screen";
+  static String signUp = "/sign_up_screen";
+  static String home = "/home_screen";
+}

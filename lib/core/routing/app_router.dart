@@ -1,0 +1,48 @@
+import 'package:app_food/core/helpers/utils/set_up.dart';
+import 'package:app_food/core/routing/routes_names.dart';
+import 'package:app_food/features/auth/login/presentation/cubit/login_cubit.dart';
+import 'package:app_food/features/auth/login/presentation/screens/login_screen.dart';
+import 'package:app_food/features/auth/signUp/presentation/cubit/sign_up_cubit.dart';
+import 'package:app_food/features/auth/signUp/presentation/screens/sign_up_screen.dart';
+import 'package:app_food/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:app_food/features/onboarding/presentation/widgets/second_onboard_screen.dart';
+import 'package:app_food/features/splash/presentation/screens/splash_screen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+class AppRouter {
+  static final routes = GoRouter(
+    routes: [
+      GoRoute(
+        path: "/",
+        builder: (context, state) =>const SplashScreen(),
+        ),
+          GoRoute(
+        path: RoutesNames.onboarding,
+        builder: (context, state) => const OnboardingScreen(),
+        ),
+         GoRoute(
+        path: RoutesNames.secondOnboarding,
+        builder: (context, state) =>const SecondOnboardScreen(),
+        ),
+         GoRoute(
+        path: RoutesNames.login,
+        builder: (context, state) =>BlocProvider(
+          create: (context) =>getIt<LoginCubit>(),
+          child: const LoginScreen(),
+        ),
+        ),
+          GoRoute(
+        path: RoutesNames.signUp,
+        builder: (context, state) =>BlocProvider(
+          create: (context) => getIt<SignUpCubit>(),
+          child: const SignUpScreen(),
+        ),
+        )
+
+
+  
+  
+    ]
+  );
+}
