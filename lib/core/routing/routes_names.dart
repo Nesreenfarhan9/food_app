@@ -5,4 +5,6 @@ class RoutesNames {
   static String login = "/login_screen";
   static String signUp = "/sign_up_screen";
   static String home = "/home_screen";
+  static String layout = "/layout_screen";
+   static String search = "/search";
 }
