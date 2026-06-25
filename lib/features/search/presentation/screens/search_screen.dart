@@ -5,27 +5,41 @@ import 'package:app_food/features/search/presentation/widgets/search_text_field.
 import 'package:flutter/material.dart';
 
 class SearchScreen extends StatelessWidget {
-  const SearchScreen({super.key, required this.category});
+  const SearchScreen({
+    super.key,
+    required this.category,
+  });
+
   final String category;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
+      bottomNavigationBar: const GoToCartButton(),
+      body: SafeArea(
         child: Padding(
-          padding: EdgeInsetsGeometry.only(top: 62, left: 12, right: 12),
+          padding: const EdgeInsets.only(
+            top: 24,
+            left: 12,
+            right: 12,
+          ),
           child: Column(
             children: [
               SearchAppBar(title: category),
-              SizedBox(height: 25),
+
+              const SizedBox(height: 25),
+
               SearchTextField(),
-              SizedBox(height: 12),
-              FoodGrid(),
+
+              const SizedBox(height: 25),
+
+              Expanded(
+                child: FoodGrid(),
+              ),
             ],
           ),
         ),
       ),
-      bottomNavigationBar: GoToCartButton(),
     );
   }
 }

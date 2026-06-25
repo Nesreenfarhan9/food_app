@@ -2,34 +2,43 @@ import 'package:app_food/core/theme/app_colors.dart';
 import 'package:app_food/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
+import 'package:app_food/core/theme/app_colors.dart';
+import 'package:app_food/core/theme/app_text_styles.dart';
+import 'package:flutter/material.dart';
+
 class GoToCartButton extends StatelessWidget {
   const GoToCartButton({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: AlignmentGeometry.bottomCenter,
+    return SizedBox(
+      height: 120,
       child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.topCenter,
         children: [
-          Container(
-            width: double.infinity,
-            height: 88,
-            decoration: BoxDecoration(
-              color: AppColors.grey1,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(40),
-                topRight: Radius.circular(40),
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: Container(
+              height: 90,
+              decoration: const BoxDecoration(
+                color: AppColors.grey1,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(40),
+                  topRight: Radius.circular(40),
+                ),
               ),
             ),
           ),
+
           Positioned(
+            top: 50,
             left: 40,
             right: 40,
-            top: 10,
-
             child: SizedBox(
-              height: 62,
-              width: 280,
+              height: 60,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.grey,
@@ -38,7 +47,10 @@ class GoToCartButton extends StatelessWidget {
                   ),
                 ),
                 onPressed: () {},
-                child: Text("Go to Cart", style: Styles.textStyle18_400),
+                child: Text(
+                  "Go to Cart",
+                  style: Styles.textStyle18_400,
+                ),
               ),
             ),
           ),

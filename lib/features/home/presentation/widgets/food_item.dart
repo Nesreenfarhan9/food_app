@@ -1,7 +1,7 @@
 import 'package:app_food/core/theme/app_colors.dart';
 import 'package:app_food/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+
 
 class FoodItem extends StatefulWidget {
   const FoodItem({

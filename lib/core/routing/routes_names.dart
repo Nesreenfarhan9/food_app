@@ -6,5 +6,6 @@ class RoutesNames {
   static String signUp = "/sign_up_screen";
   static String home = "/home_screen";
   static String layout = "/layout_screen";
-   static String search = "/search";
+  static String search = "/search";
+   static String produce = "/produce_screen";
 }

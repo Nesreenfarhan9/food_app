@@ -73,7 +73,7 @@ void initState() {
                   ],
                 ),
 
-                const SizedBox(height: 10),
+                const SizedBox(height: 5),
 
                 Row(
                   children: [

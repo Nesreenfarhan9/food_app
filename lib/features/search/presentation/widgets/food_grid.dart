@@ -25,7 +25,7 @@ class FoodGrid extends StatelessWidget {
       "kcal": "650",
       "weight": "520",
     },
-     {
+    {
       "image": "assets/images/image_banner2.jpg",
       "name": "Cheese Pizza",
       "price": "\$180",
@@ -36,28 +36,27 @@ class FoodGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 255,
-      child: GridView.builder(
-        itemCount: foods.length,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 16,
-          mainAxisSpacing: 16,
-          childAspectRatio: 0.27,
-        ),
-        itemBuilder: (context, index) {
-          final item = foods[index];
-          return GridItem(
-            image: item["image"]!,
-            name: item["name"]!,
-            price: item["price"]!,
-            kcal: item["kcal"]!,
-            weight: item["weight"]!,
-          );
-        },
+    return GridView.builder(
+      shrinkWrap: true,
+    
+      itemCount: foods.length,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 16,
+        mainAxisSpacing: 16,
+        childAspectRatio: 0.72,
       ),
+      itemBuilder: (context, index) {
+        final item = foods[index];
+
+        return GridItem(
+          image: item["image"]!,
+          name: item["name"]!,
+          price: item["price"]!,
+          kcal: item["kcal"]!,
+          weight: item["weight"]!,
+        );
+      },
     );
   }
 }

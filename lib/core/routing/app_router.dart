@@ -10,12 +10,13 @@ import 'package:app_food/features/onboarding/presentation/screens/onboarding_scr
 import 'package:app_food/features/onboarding/presentation/widgets/second_onboard_screen.dart';
 import 'package:app_food/features/search/presentation/screens/search_screen.dart';
 import 'package:app_food/features/splash/presentation/screens/splash_screen.dart';
+import 'package:app_food/product/presentation/screens/product_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
   static final routes = GoRouter(
-    initialLocation: RoutesNames.layout,
+    initialLocation: RoutesNames.produce,
     routes: [
       GoRoute(path: "/", builder: (context, state) => const SplashScreen()),
       GoRoute(
@@ -47,6 +48,10 @@ class AppRouter {
       GoRoute(
         path: RoutesNames.layout,
         builder: (context, state) => const LayoutScreen(),
+      ),
+       GoRoute(
+        path: RoutesNames.produce,
+        builder: (context, state) => const ProductScreen(),
       ),
       GoRoute(
         path: RoutesNames.search,
