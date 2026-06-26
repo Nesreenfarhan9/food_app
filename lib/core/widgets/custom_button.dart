@@ -24,14 +24,14 @@ class CustomButton extends StatelessWidget {
         onPressed: isActive ?onPressed:null,
         style: ElevatedButton.styleFrom(
           
-          backgroundColor: isActive? AppColors.textFieldColorBackgound:AppColors.white,
+          backgroundColor: isActive? AppColors.yellow:AppColors.textFieldColor,
 
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
           elevation: 0,
         ),
-        child: Text(text, style: textStyle.copyWith(color: isActive?AppColors.dark:AppColors.white)),
+        child: Text(text, style: textStyle),
       ),
     );
   }

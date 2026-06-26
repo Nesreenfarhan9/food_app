@@ -8,5 +8,10 @@ class AppColors {
   static const Color textFieldColor = Color(0xFF252836);
    static const Color backgroundButton = Color(0xFF1D1D23);
   static const Color hintColor = Color(0xFFB3B3B3);
+  static const Color red = Color(0xFFFF3B30);
   static const Color yellow = Color(0xFFFFA100);
+  static const Color grey = Color(0xFF2B2B2E);
+ static const Color grey1 = Color(0xFF1B1B20);
+ static const Color grey3 = Color(0xFFCBCBCB);
+
 }
