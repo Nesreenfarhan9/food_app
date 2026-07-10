@@ -6,12 +6,13 @@ class AppBuilder extends StatelessWidget {
   const AppBuilder({super.key});
 
   @override
-
   Widget build(BuildContext context) {
     return MaterialApp.router(
       routerConfig: AppRouter.routes,
       theme: AppTheme.darkTheme,
-     
+      scrollBehavior: const MaterialScrollBehavior().copyWith(
+        overscroll: false,
+      ),
     );
   }
 }

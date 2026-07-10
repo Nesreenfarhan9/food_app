@@ -1,4 +1,6 @@
 import 'package:app_food/core/routing/routes_names.dart';
+import 'package:app_food/features/home/presentation/Cubit/homeProduct/home_product_cubit.dart';
+import 'package:app_food/features/home/presentation/Cubit/productCategory/product_category_cubit.dart';
 import 'package:app_food/features/home/presentation/widgets/category_section.dart';
 import 'package:app_food/features/home/presentation/widgets/food_section.dart';
 import 'package:app_food/features/home/presentation/widgets/home_header.dart';
@@ -19,7 +21,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late final PageController pageController;
 
-  String selectedCategory = "Breakfast";
+  String selectedCategory = "Break Fast";
 
   @override
   void initState() {
@@ -34,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void openSearchScreen() {
-    context.push(RoutesNames.search,extra: selectedCategory);
+    context.push(RoutesNames.search, extra: selectedCategory);
   }
 
   @override
@@ -42,10 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 22,
-            vertical: 24,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -57,16 +56,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
               const SizedBox(height: 30),
 
-              OfferBannerSlider(
-                controller: pageController,
-              ),
+              OfferBannerSlider(controller: pageController),
 
               const SizedBox(height: 16),
 
-              PageIndicator(
-                controller: pageController,
-                count: 4,
-              ),
+              PageIndicator(controller: pageController, count: 4),
 
               const SizedBox(height: 30),
 
@@ -76,22 +70,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   setState(() {
                     selectedCategory = category;
                   });
+
+                  HomeProductCubit.get(context).getHomeProducts(category);
+                  ProductCategoryCubit.get(context).getProduct(category);
                 },
               ),
 
               const SizedBox(height: 30),
 
-              PopularFoodSection(
-                onViewAll: openSearchScreen,
-              ),
+              PopularFoodSection(onViewAll: openSearchScreen),
 
               const SizedBox(height: 30),
 
-              FoodSection(
-                title: selectedCategory,
-              
-               
-              ),
+              FoodSection(title: selectedCategory),
 
               const SizedBox(height: 30),
             ],

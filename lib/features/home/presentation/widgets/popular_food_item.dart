@@ -1,5 +1,6 @@
 import 'package:app_food/core/theme/app_colors.dart';
 import 'package:app_food/core/theme/app_text_styles.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 class PopularFoodItem extends StatefulWidget {
@@ -10,7 +11,6 @@ class PopularFoodItem extends StatefulWidget {
     required this.price,
     required this.kcal,
     required this.weight,
-    
   });
 
   final String image;
@@ -18,25 +18,24 @@ class PopularFoodItem extends StatefulWidget {
   final String price;
   final String kcal;
   final String weight;
-    
-
 
   @override
   State<PopularFoodItem> createState() => _PopularFoodItemState();
 }
 
 class _PopularFoodItemState extends State<PopularFoodItem> {
-   late bool isFavorte;
+  late bool isFavorte;
 
-@override
-void initState() {
-  super.initState();
-  isFavorte = false;
-}
+  @override
+  void initState() {
+    super.initState();
+    isFavorte = false;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 175,
+      width: 210,
       decoration: BoxDecoration(
         color: AppColors.grey,
         borderRadius: BorderRadius.circular(18),
@@ -46,11 +45,19 @@ void initState() {
         children: [
           ClipRRect(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
-            child: Image.asset(
-              widget.image,
+            child: CachedNetworkImage(
+              imageUrl: widget.image,
               width: double.infinity,
-              height: 160,
+              height: 170,
               fit: BoxFit.cover,
+              placeholder: (context, url) =>
+                  const Center(child: CircularProgressIndicator()),
+              errorWidget: (context, url, error) => Image.asset(
+                "assets/images/image_banner2.jpg",
+                width: double.infinity,
+                height: 160,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
 
@@ -75,21 +82,35 @@ void initState() {
 
                 const SizedBox(height: 10),
 
-                Row(
-                  children: [
-                    Image.asset("assets/images/K.png", width: 12),
+                 Row(
+                    children: [
+                      const Icon(
+                        Icons.local_fire_department,
+                        color: Colors.orange,
+                        size: 22,
+                      ),
 
-                    const SizedBox(width: 4),
+                      const SizedBox(width: 4),
 
-                    Text("${widget.kcal} kcal", style: Styles.textStyle7_500),
+                      Text(
+                        "${widget.kcal} kcal",
+                        style: Styles.textStyle10_600,
+                      ),
 
-                    const SizedBox(width: 10),
+                      const SizedBox(width: 10),
 
-                    Image.asset("assets/images/weight.png", width: 12),
+                      const Icon(
+                        Icons.monitor_weight_outlined,
+                        color: Colors.orange,
+                        size: 16,
+                      ),
 
-                    const SizedBox(width: 4),
+                      const SizedBox(width: 4),
 
-                    Text("${widget.weight} gm", style: Styles.textStyle7_500),
+                      Text(
+                        "${widget.weight} gm",
+                        style: Styles.textStyle10_600,
+                      ),
 
                     const Spacer(),
 
@@ -103,7 +124,7 @@ void initState() {
                         isFavorte
                             ? Icons.favorite
                             : Icons.add_circle_outline_outlined,
-                        color:isFavorte ? AppColors.red : Colors.grey,
+                        color: isFavorte ? AppColors.red : Colors.grey,
                       ),
                     ),
                   ],

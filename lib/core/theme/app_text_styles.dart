@@ -16,6 +16,12 @@ class Styles {
     fontWeight: FontWeight.w500,
     color: Colors.white,
   );
+  static const TextStyle textStyle26_500 = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 26,
+    fontWeight: FontWeight.w500,
+    color: Colors.white,
+  );
    static const TextStyle textStyle18_400 = TextStyle(
     fontFamily: 'Inter',
     fontSize: 18,

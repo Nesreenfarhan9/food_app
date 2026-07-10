@@ -1,5 +1,5 @@
 
-import 'package:app_food/features/home/presentation/widgets/food_item.dart';
+import 'package:app_food/features/cart/presentation/widgets/cart_item.dart';
 import 'package:flutter/material.dart';
 
 class CartList extends StatelessWidget {
@@ -62,7 +62,7 @@ class CartList extends StatelessWidget {
       
         final item = foods[index];
     
-        return FoodItem(
+        return CartItem(
           image: item["image"],
           name: item["name"],
           price: item["price"],

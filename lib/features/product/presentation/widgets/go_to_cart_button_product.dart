@@ -1,12 +1,13 @@
 import 'package:app_food/core/theme/app_colors.dart';
 import 'package:app_food/core/theme/app_text_styles.dart';
+import 'package:app_food/features/home/data/model/popular/product_model.dart';
 import 'package:flutter/material.dart';
 
 
 
 class GoToCartButtonProduct extends StatelessWidget {
-  const GoToCartButtonProduct({super.key});
-
+  const GoToCartButtonProduct({super.key, required this.product});
+     final ProductModel product;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -56,12 +57,12 @@ class GoToCartButtonProduct extends StatelessWidget {
           Positioned(
             left: 20,
             top: 40,
-            bottom: 6,
+            bottom: 10,
             child: Column(
               children: [
                 Text("Total Price",style: Styles.textStyle20_500),
                 
-                 Text("100",style: Styles.textStyle16_600),
+                 Text("\$${product.price.toString()}",style: Styles.textStyle16_700),
             
               ],
             ),

@@ -48,6 +48,9 @@ dependencies:
   shared_preferences: ^2.5.3
   flutter_secure_storage: ^9.2.4
   bottom_navy_bar: ^6.1.0
+  cached_network_image: ^3.4.1
+  intl: ^0.20.2
+ 
 
 dev_dependencies:
   flutter_lints: ^6.0.0

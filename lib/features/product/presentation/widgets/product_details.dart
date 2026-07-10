@@ -1,30 +1,17 @@
 import 'package:app_food/core/theme/app_colors.dart';
 import 'package:app_food/core/theme/app_text_styles.dart';
-import 'package:app_food/product/presentation/widgets/quantity_selector.dart';
+import 'package:app_food/features/cart/presentation/widgets/quantity_selector.dart';
+import 'package:app_food/features/home/data/model/popular/product_model.dart';
+
 import 'package:flutter/material.dart';
 
 class ProductDetails extends StatelessWidget {
   ProductDetails({
-    super.key,
+   
+   required this.product});
 
-    required this.name,
-    required this.price,
-    required this.kcal,
-    required this.fat,
-    required this.des,
-    required this.carbao,
-    required this.protein,
-    required this.rate,
-  });
-
-  final String name;
-  final String price;
-  final String kcal;
-  final String fat;
-  final String carbao;
-  final String protein;
-  final String des;
-  final String rate;
+  
+final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +20,7 @@ class ProductDetails extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(name, style: Styles.textStyle26_700),
+          Text(product.name, style: Styles.textStyle26_700),
           Row(
             children: [
               ...List.generate(
@@ -41,22 +28,22 @@ class ProductDetails extends StatelessWidget {
                 (index) => Icon(Icons.star, color: Colors.amber, size: 25),
               ),
               SizedBox(width: 10),
-              Text(rate, style: Styles.textStyle12_600),
+              Text("(4.5)", style: Styles.textStyle12_600),
               Spacer(),
               QuantitySelector(),
             ],
           ),
           SizedBox(height: 16),
 
-          Text(des, style: Styles.textStyle15_500),
+          Text( product.description, style: Styles.textStyle15_500),
           SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              ProductInfo(title: "Carbo", value: kcal),
-              ProductInfo(title: "gms", value: carbao),
-              ProductInfo(title: "Fat", value: fat),
-              ProductInfo(title: "Protein", value: protein),
+              ProductInfo(title: "Carbo", value: product.carb.toString()),
+              ProductInfo(title: "cal", value:  product.totalCalories.toString()),
+              ProductInfo(title: "Fat", value: product.fat.toString(),),
+              ProductInfo(title: "Protein", value: product.protein.toString(),),
             ],
           ),
         ],
